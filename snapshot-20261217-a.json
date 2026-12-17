@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-17T07:18:09.373711+00:00",
+  "chain": "Bittensor",
+  "health": {
+    "isSyncing": false,
+    "peers": 129,
+    "shouldHavePeers": true
+  },
+  "finalized_hash": "0x740d20417eab7907ae45b3eb888b248e2799f419a3e6a12bc22ae936e6e2ef38",
+  "finalized_height": 9740617,
+  "runtime_spec": 508,
+  "elapsed_ms": 856
+}
