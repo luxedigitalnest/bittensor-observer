@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 import unittest
 from observer import compare, rpc
 from report import render
@@ -45,6 +47,17 @@ class ObserverTests(unittest.TestCase):
         self.assertLess(page.index('2026-01'), page.index('2026-02'))
         with self.assertRaises(ValueError):
             render([])
+
+    def test_included_snapshot_replay(self):
+        root = Path(__file__).parent
+        snapshots = [json.loads((root / f'snapshot-20261217-{suffix}.json').read_text(encoding='utf-8'))
+                     for suffix in ('a', 'b', 'c')]
+        self.assertEqual(compare(snapshots[0], snapshots[-1])['block_delta'], 4)
+        page = render(list(reversed(snapshots)))
+        self.assertIn('Latest finalized height<strong>9740621</strong>', page)
+        self.assertIn('Observed block change<strong>4</strong>', page)
+        self.assertIn('Snapshots<strong>3</strong>', page)
+        self.assertEqual(page.count('<tr>') - 1, 3)
 
 
 if __name__ == '__main__':

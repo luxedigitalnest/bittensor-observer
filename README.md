@@ -15,11 +15,21 @@ python report.py first.json second.json --output report.html
 
 The default endpoint is the public Finney endpoint. Use `--endpoint` to select another trusted WebSocket node. Output files are created exclusively and never overwritten. The tool has no wallet, signing or transaction functionality.
 
+## Replay the included evidence offline
+
+No RPC connection is required to reproduce the saved report. From the repository root:
+
+```text
+python report.py snapshot-20261217-a.json snapshot-20261217-b.json snapshot-20261217-c.json --output replay.html
+```
+
+Open `replay.html` in a browser. It contains three rows, latest finalized height 9,740,621, and four observed blocks of progress. Choose a new output filename if `replay.html` already exists. The snapshots are historical observations from December 17, 2026, not a live network status. `elapsed_ms` measures the entire snapshot collection (connection plus five RPC requests), not an individual request or a block time.
+
 ## Validation
 
 On 2026-12-17 the unit tests passed. Three live RPC snapshots returned Bittensor, runtime spec 508 and a non-syncing node with 129 peers. The first two snapshots shared finalized height 9740617. The third, taken about 45 seconds later, returned 9740621, a delta of four blocks. The JSON files preserve the observed responses. Chrome rendered the generated report with all three rows.
 
-`observer-demo.mp4` is a 12-second page-only Chrome recording of the saved reports. Recreate it with `record_demo.py` using Playwright, Chrome and ffmpeg. It demonstrates the report stages and contains no live wallet activity.
+[Watch or download the 12-second recorded demo](https://github.com/luxedigitalnest/bittensor-observer/blob/main/observer-demo.mp4). It is a page-only Chrome recording of the saved reports, demonstrates the report stages, and contains no live wallet activity. The recording script is not included in this repository; the offline replay above reproduces the underlying report.
 
 ## Hackathon entry
 
